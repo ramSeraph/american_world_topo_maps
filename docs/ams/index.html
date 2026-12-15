@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Army Map Service maps</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/@india-boundary-corrector/maplibre-protocol/dist/index.global.js"></script>
+  <style>
+    body { margin: 0; font: 14px/1.4 system-ui, sans-serif; }
+    #map { position: absolute; inset: 0; background: #101923; }
+    .controls { position: absolute; top: 10px; left: 10px; padding: 10px 12px; border-radius: 4px;
+      background: white; color: #222; box-shadow: 0 1px 5px #0004; }
+    h1 { font-size: 15px; margin: 0 0 6px; }
+    nav, .controls label { display: flex; align-items: center; gap: 8px; }
+    nav { margin-bottom: 8px; }
+    nav a[aria-current="page"] { color: inherit; font-weight: 650; text-decoration: none; }
+    input { margin: 0; }
+    input[type="range"] { width: 85px; }
+    .controls label + label { margin-top: 5px; }
+    #status { max-width: 19em; margin: 5px 0 0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <section class="controls" aria-label="Map controls">
+    <h1>Army Map Service</h1>
+    <nav aria-label="Map layer">
+      <a href="?layer=main">Main</a>
+      <a href="?layer=alternate">Alternate</a>
+    </nav>
+    <label>Opacity <input id="opacity" type="range" min="0" max="1" step="0.05" value="1" disabled></label>
+    <label><input id="footprints" type="checkbox" disabled> Sheet footprints</label>
+    <p id="status" role="status" hidden></p>
+  </section>
+
+  <script type="module" src="./map.js"></script>
+</body>
+</html>
